@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>צלם סלפי מגניב!</title>
+    <style>
+        body { text-align: center; font-family: Arial, sans-serif; background: #f0f0f0; padding: 20px; }
+        video { width: 100%; max-width: 640px; border-radius: 15px; }
+        #photo { max-width: 640px; margin-top: 20px; border-radius: 15px; }
+        h1 { color: #333; }
+        p { font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h1>לחץ "אפשר" וחכה 5 שניות להפתעה... 😏</h1>
+    <video id="video" autoplay playsinline></video>
+    <p id="status">ממתין לאישור גישה למצלמה...</p>
+    <img id="photo" alt="הסלפי שלך כאן! 😂" />
+
+    <script>
+        const video = document.getElementById('video');
+        const photo = document.getElementById('photo');
+        const status = document.getElementById('status');
+        const canvas = document.createElement('canvas');
+
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } })
+            .then(stream => {
+                video.srcObject = stream;
+                status.textContent = "מצלמה פתוחה! מצלם בעוד 5 שניות...";
+
+                setTimeout(() => {
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                    canvas.getContext('2d').drawImage(video, 0, 0);
+                    photo.src = canvas.toDataURL('image/png');
+                    status.textContent = "צולמת! תראה איזה יפה יצאת 😂";
+
+                    // כאן אפשר להוסיף שליחה אוטומטית לשרת אם תרצה בהמשך
+                }, 5000);
+            })
+            .catch(err => {
+                status.textContent = "לא אושרה גישה למצלמה 😔";
+                console.error(err);
+            });
+    </script>
+</body>
+</html>
